@@ -5,13 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESL Feedback Generator</title>
 <link rel="stylesheet" href="style.css">
+<script>
+  // Apply saved theme before the page paints (no flash). ?theme=night|day is allowed for testing.
+  (function(){var q=(location.search.match(/theme=(day|night)/)||[])[1],s=null;
+  try{s=localStorage.getItem("eslTheme")}catch(e){}
+  document.documentElement.setAttribute("data-theme",q||s||"day");})();
+</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1f5fbf">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <i class="d d1"></i><i class="d d2"></i><i class="d d3"></i>
+  <i class="n n1"></i><i class="n n2"></i><i class="n n3"></i><i class="stars n"></i>
+</div>
 <header>
-  <h1>ESL Feedback Generator</h1>
+  <div class="top">
+    <h1>ESL Feedback Generator</h1>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Switch between day and night mode">Night mode</button>
+  </div>
   <nav>
     <button class="tab active" data-tab="info">1. Class Info &amp; Notes</button>
     <button class="tab" data-tab="feedback">2. Feedback</button>
