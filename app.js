@@ -16,6 +16,21 @@
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
   $("toDownload").addEventListener("click", () => showTab("download"));
 
+  /* ---------- day / night mode ---------- */
+  const themeBtn = $("themeBtn");
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "night" ? "Day mode" : "Night mode";
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "night" ? "#050816" : "#c2255c");
+  }
+  applyTheme(document.documentElement.getAttribute("data-theme") || "day");
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "night" ? "day" : "night";
+    applyTheme(next);
+    try { localStorage.setItem("eslTheme", next); } catch (e) {}
+  });
+
   /* ---------- autosave ---------- */
   function save() {
     const data = { html: editor.innerHTML, last: lastGenerated };
