@@ -1,0 +1,43 @@
+:root{--blue:#1f5fbf;--blue-d:#174a96;--bg:#f3f6fb;--line:#d6dfec;--text:#1b2433}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px 0;position:sticky;top:0;z-index:5}
+h1{margin:0 0 10px;font-size:1.35rem;color:var(--blue)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:0;background:none;padding:10px 16px;font-size:1rem;cursor:pointer;border-bottom:3px solid transparent;color:#4a5670;font-weight:600}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+main{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.wide{grid-column:1/-1}
+label{display:flex;flex-direction:column;font-size:.9rem;font-weight:600;gap:4px}
+input,textarea{font:inherit;font-weight:400;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%}
+input:focus,textarea:focus,.doc:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+textarea{resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+button.primary,button.secondary{font:inherit;font-weight:600;padding:10px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--blue)}
+button.primary{background:var(--blue);color:#fff}button.primary:hover{background:var(--blue-d)}
+button.secondary{background:#fff;color:var(--blue)}button.secondary:hover{background:#eaf1fc}
+button.big{padding:14px 26px;font-size:1.05rem}
+button:disabled{opacity:.6;cursor:wait}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.toolbar button{font:inherit;padding:6px 12px;border:1px solid var(--line);background:#f8fafd;border-radius:6px;cursor:pointer}
+.toolbar button:hover{background:#eaf1fc}
+.doc{min-height:340px;padding:22px 26px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.6}
+.doc:empty:before{content:attr(data-placeholder);color:#8a94a8}
+.doc h3{font-family:"Segoe UI",sans-serif;color:var(--blue);margin:1.1em 0 .3em;font-size:1.05rem}
+.doc p{margin:.5em 0}
+.preview{background:#fafbfd}
+.meta{font-family:"Segoe UI",sans-serif;font-size:.9rem;border-bottom:2px solid var(--blue);padding-bottom:10px;margin-bottom:14px}
+.meta .co{font-size:1.2rem;font-weight:700;color:var(--blue)}
+.status{min-height:1.4em;font-weight:600}
+.status.err{color:#b3261e}.status.ok{color:#1a7f37}
+.hint{color:#55607a;margin-top:0}
+#printArea{position:fixed;left:-10000px;top:0;width:700px;background:#fff}
+@media print{
+  header,main{display:none!important}
+  #printArea{position:static;left:0;width:100%}
+}
+@media (max-width:560px){.doc{padding:14px}.tab{padding:8px 10px;font-size:.92rem}}

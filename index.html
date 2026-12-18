@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESL Feedback Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ESL Feedback Generator</h1>
+  <nav>
+    <button class="tab active" data-tab="info">1. Class Info &amp; Notes</button>
+    <button class="tab" data-tab="feedback">2. Feedback</button>
+    <button class="tab" data-tab="download">3. Download</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TAB 1 -->
+  <section id="tab-info" class="panel active">
+    <div class="card">
+      <h2>Class Information</h2>
+      <div class="grid">
+        <label>Company Name<input id="company" type="text" autocomplete="off"></label>
+        <label>Teacher's Name<input id="teacher" type="text" autocomplete="off"></label>
+        <label>Student's Name<input id="student" type="text" autocomplete="off"></label>
+        <label>Class Date<input id="date" type="date"></label>
+        <label>Class Time<input id="time" type="time"></label>
+        <label>Class Duration<input id="duration" type="text" placeholder="e.g. 25 minutes"></label>
+        <label class="wide">Lesson Material<input id="material" type="text" placeholder="Book, unit, chapter or topic"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Lesson Transcript / Notes</h2>
+      <textarea id="notes" rows="12" placeholder="Paste the transcript or type quick notes: topics, vocabulary, grammar, mistakes, mispronounced words, participation, anything you noticed. Messy notes are fine."></textarea>
+    </div>
+    <div class="actions">
+      <button id="generate" class="primary big">Generate Feedback</button>
+      <button id="clear" class="secondary">Clear Form</button>
+    </div>
+    <p id="genStatus" class="status" role="status"></p>
+  </section>
+
+  <!-- TAB 2 -->
+  <section id="tab-feedback" class="panel">
+    <div class="card">
+      <div class="toolbar">
+        <button data-cmd="bold" title="Bold"><b>B</b></button>
+        <button data-cmd="italic" title="Italic"><i>I</i></button>
+        <button data-cmd="insertUnorderedList" title="Bullets">&bull; List</button>
+        <button data-cmd="insertOrderedList" title="Numbers">1. List</button>
+        <button data-cmd="undo" title="Undo">Undo</button>
+        <button data-cmd="redo" title="Redo">Redo</button>
+      </div>
+      <div id="editor" class="doc" contenteditable="true" spellcheck="true"
+           data-placeholder="Your feedback will appear here after you click Generate Feedback. You can also type here directly."></div>
+    </div>
+    <div class="actions">
+      <button id="copy" class="primary">Copy Feedback</button>
+      <button id="regen" class="secondary">Regenerate</button>
+      <button id="toDownload" class="secondary">Go to Download &rarr;</button>
+    </div>
+    <p id="fbStatus" class="status" role="status"></p>
+  </section>
+
+  <!-- TAB 3 -->
+  <section id="tab-download" class="panel">
+    <div class="card">
+      <h2>Download</h2>
+      <p class="hint">Files always contain your final edited feedback.</p>
+      <div class="actions">
+        <button id="dlPdf" class="primary big">Download PDF</button>
+        <button id="dlDocx" class="primary big">Download Word (.docx)</button>
+        <button id="print" class="secondary">Print</button>
+      </div>
+      <p id="dlStatus" class="status" role="status"></p>
+    </div>
+    <div class="card">
+      <h2>Preview</h2>
+      <div id="preview" class="doc preview"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Hidden printable page -->
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="config.js"></script>
+<script src="vendor/docx.min.js"></script>
+<script src="vendor/html2pdf.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
